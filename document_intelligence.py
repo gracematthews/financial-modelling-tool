@@ -6,7 +6,7 @@ Two capabilities:
   1. extract_financials()  — read uploaded documents and pull out financial figures
   2. stream_analyst()      — stream a senior analyst response via Claude
 
-Both use claude-sonnet-4-6. API key loaded from ~/Documents/anthropic-courses/.env.
+Both use claude-sonnet-4-6. API key read from ANTHROPIC_API_KEY environment variable.
 """
 
 import os
@@ -14,15 +14,11 @@ import re
 import json
 import base64
 from io import BytesIO
-from pathlib import Path
 
 import anthropic
-from dotenv import load_dotenv
 
 # ── API client ────────────────────────────────────────────────────────────────
 
-# Load key from the courses .env file
-load_dotenv(Path("~/Documents/anthropic-courses/.env").expanduser())
 
 _client: anthropic.Anthropic | None = None
 
